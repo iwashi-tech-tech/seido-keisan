@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>基礎控除引上げと178万円の壁|所得税がいくら変わるか計算｜制度改正かんたん計算</title>
+<meta name="description" content="令和8年度税制改正の基礎控除(最大104万円)と給与所得控除(最低74万円)で、給与収入ごとの所得税が令和7年分からいくら変わるかを概算。178万円の壁の中身も説明。">
+<link rel="canonical" href="https://iwashi-tech-tech.github.io/seido-keisan/kiso-koujo">
+<meta property="og:type" content="website"><meta property="og:title" content="基礎控除引上げと178万円の壁|所得税がいくら変わるか計算">
+<meta property="og:description" content="令和8年度税制改正の基礎控除(最大104万円)と給与所得控除(最低74万円)で、給与収入ごとの所得税が令和7年分からいくら変わるかを概算。178万円の壁の中身も説明。"><meta property="og:url" content="https://iwashi-tech-tech.github.io/seido-keisan/kiso-koujo">
+<meta property="og:site_name" content="制度改正かんたん計算"><meta property="og:image" content="https://iwashi-tech-tech.github.io/seido-keisan/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/seido-keisan/assets/style.css">
+</head><body data-tool="kiso">
+<header class="site"><div class="wrap"><a class="name" href="/seido-keisan/">制度改正かんたん計算</a><nav class="tools" aria-label="ツール"><a href="/seido-keisan/food-tax/">食費の消費税1%特例の計算</a><a href="/seido-keisan/kiso-koujo/">基礎控除引上げと178万円の壁の計算</a><a href="/seido-keisan/kodomo-nisa/">こどもNISA積立シミュレーション</a></nav></div></header>
+<main class="wrap">
+<h1>基礎控除の引上げと「178万円の壁」で、所得税はどう変わる?</h1>
+<p><span class="status">成立済み(2026年3月31日)</span>令和8・9年分の所得税は、基礎控除が最大104万円、給与所得控除の最低額が74万円になります。収入から引ける額の合計が178万円になるため、「178万円の壁」と呼ばれます。</p>
+<form class="calc" id="calc" novalidate>
+<label for="income">1年間の給与収入(額面) <small>ボーナスを含む、手取りになる前の額</small></label>
+<input type="text" id="income" inputmode="numeric" autocomplete="off" placeholder="例 3000000"><span class="unit">円</span>
+<label for="soc">1年間に払う社会保険料 <small>任意。源泉徴収票の「社会保険料等の金額」。空欄は0円</small></label>
+<input type="text" id="soc" inputmode="numeric" autocomplete="off" placeholder="空欄でも計算できます"><span class="unit">円</span>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">計算する</button>
+</form>
+<div class="result" id="result" hidden aria-live="polite">
+<p class="big" id="r-diff"></p>
+<div class="tbl-scroll"><table><thead><tr><th></th><th>令和7年分<br>(改正前)</th><th>令和8・9年分<br>(改正後)</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="meta">所得税のみの差です。住民税・社会保険料は含みません。</p>
+</div>
+<h2>178万円の壁とは</h2>
+<p>令和8・9年分は、基礎控除104万円と給与所得控除74万円を合わせて178万円です。社会保険料などの他の控除がなければ、給与収入が178万円までなら課税所得は0円で、所得税はかかりません。178万円を1,000円超えると課税所得が生じます。</p>
+<ul><li>基礎控除: 合計所得489万円以下は104万円、489万円超655万円以下は67万円、655万円超は62万円(令和8・9年分)。</li>
+<li>給与所得控除: 収入190万円以下は74万円。220万円超は改正前と同じ式です。</li>
+<li>令和10年分以後は特例の形が変わります(基礎控除の上乗せは合計所得132万円以下のみ37万円など)。このツールは令和8・9年分だけを計算します。</li></ul>
+<h2>この壁と別の制度</h2>
+<p>社会保険の「130万円の壁」(「106万円の壁」の賃金の条件は2026年10月に撤廃)や、配偶者控除・特定親族特別控除の収入要件は、所得税の178万円とは別の制度です。このツールでは計算していません。</p>
+<h2>計算の前提と式</h2>
+<ul><li>給与収入だけの人(合計所得金額=給与所得)で計算します。事業所得・年金・配当などがある人、扶養控除・配偶者控除・所得金額調整控除などを使う人は、実際と合いません。</li><li>令和8・9年分の給与収入220万円未満は、国税庁が示した特例の表の値を使います。220万円以上は式で計算し、年末調整用の表(4,000円刻み)とは数百円ずれることがあります。</li><li>所得税の税率は5〜45%の7段階、復興特別所得税2.1%を加えて100円未満切り捨てです(令和9年分以後は防衛特別所得税が創設され復興特別所得税の率が下がりますが、合計の税率は変わらないと国税庁が説明しています)。住民税の基礎控除は確認できていないため計算しません。</li><li>入力できるのは給与収入2,000万円までです(合計所得2,350万円以下の範囲)。</li></ul>
+<p>計算式: 給与所得 = 収入 − 給与所得控除。課税所得 = 給与所得 − 基礎控除 − 社会保険料(1,000円未満切り捨て)。税額 = 課税所得 × 税率 − 控除額、その後 × 1.021(100円未満切り捨て)。令和7年分は基礎控除58〜95万円・給与所得控除の最低65万円で計算します。</p>
+<aside class="ad-slot" aria-label="広告" data-slot="mid"><!-- AdSense承認後、ここに広告ユニットのコードを貼る。ボタン・入力欄・結果から離して置くこと --></aside>
+<h2>出典(一次資料)</h2>
+<ul><li><a href="https://www.nta.go.jp/publication/pamph/gensen/2026kaisei.pdf" rel="noopener" target="_blank">国税庁 令和8年4月 源泉所得税の改正のあらまし</a></li><li><a href="https://www.nta.go.jp/users/gensen/2026kiso/pdf/0026005-024.pdf" rel="noopener" target="_blank">国税庁 令和8年分の基礎控除等に関するQ&amp;A</a></li><li><a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_gaiyou.htm" rel="noopener" target="_blank">財務省 令和8年度税制改正の大綱の概要</a></li><li><a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/explanation/PDF/p0003-0010.pdf" rel="noopener" target="_blank">財務省 令和8年度税制改正の解説(所得税)</a></li><li><a href="https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2260.htm" rel="noopener" target="_blank">国税庁 タックスアンサー No.2260 所得税の税率</a></li></ul>
+<p class="meta">最終更新日: 2026-12-22(出典の確認日も同日)。制度が変わったら更新します。</p>
+<div class="note">結果は概算です。実際の税額・価格・給付は個別の事情で変わります。税務の判断は税務署・税理士に確認してください。<a href="/seido-keisan/disclaimer/">免責事項</a></div>
+</main>
+<footer class="site"><div class="wrap">
+<a href="/seido-keisan/about/">運営者情報</a><a href="/seido-keisan/privacy/">プライバシーポリシー</a><a href="/seido-keisan/disclaimer/">免責事項</a>
+<p>計算結果は概算です。税務・投資の助言ではありません。最終更新: 2026-12-22</p>
+</div></footer>
+<script src="/seido-keisan/assets/calc.js"></script><script src="/seido-keisan/assets/ui.js"></script>
+</body></html>

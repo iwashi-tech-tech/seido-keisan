@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>食料品の消費税1%で、家計は月・年いくら変わる?計算｜制度改正かんたん計算</title>
+<meta name="description" content="2027年4月から2年間、飲食料品の消費税が1%になる特例で、食費がいくら変わるかを概算。8%の食品が対象、外食・酒類は10%のまま。">
+<link rel="canonical" href="https://iwashi-tech-tech.github.io/seido-keisan/food-tax">
+<meta property="og:type" content="website"><meta property="og:title" content="食料品の消費税1%で、家計は月・年いくら変わる?計算">
+<meta property="og:description" content="2027年4月から2年間、飲食料品の消費税が1%になる特例で、食費がいくら変わるかを概算。8%の食品が対象、外食・酒類は10%のまま。"><meta property="og:url" content="https://iwashi-tech-tech.github.io/seido-keisan/food-tax">
+<meta property="og:site_name" content="制度改正かんたん計算"><meta property="og:image" content="https://iwashi-tech-tech.github.io/seido-keisan/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/seido-keisan/assets/style.css">
+</head><body data-tool="food-tax">
+<header class="site"><div class="wrap"><a class="name" href="/seido-keisan/">制度改正かんたん計算</a><nav class="tools" aria-label="ツール"><a href="/seido-keisan/food-tax/">食費の消費税1%特例の計算</a><a href="/seido-keisan/kiso-koujo/">基礎控除引上げと178万円の壁の計算</a><a href="/seido-keisan/kodomo-nisa/">こどもNISA積立シミュレーション</a></nav></div></header>
+<main class="wrap">
+<h1>食料品の消費税1%で、家計はいくら変わる?</h1>
+<p><span class="status">成立済み(2026年12月14日)</span>2027年4月1日から2029年3月31日までの2年間、いま8%の飲食料品の消費税が1%(国税0.78%+地方消費税0.22%)になります。</p>
+<form class="calc" id="calc" novalidate>
+<label for="monthly">1か月の飲食料品の支出(税込) <small>スーパー・コンビニ・テイクアウトなど、いま8%の分</small></label>
+<input type="text" id="monthly" inputmode="numeric" autocomplete="off" placeholder="例 60000"><span class="unit">円</span>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">計算する</button>
+</form>
+<div class="result" id="result" hidden aria-live="polite">
+<p>税込の支出の差(安くなる額)</p>
+<p class="big">1か月 <span id="r-month"></span></p>
+<p class="big">1年 <span id="r-year"></span></p>
+<p class="big">2年間(24か月) <span id="r-24"></span></p>
+<p class="meta">1%になった後の月の支出: <span id="r-after"></span>(同じ物を同じ量だけ買う前提)</p>
+</div>
+<h2>対象になるもの・ならないもの</h2>
+<ul><li>1%になる: いま8%の飲食料品(持ち帰り・出前・宅配を含む)。</li>
+<li>10%のまま: 酒類、店内での飲食(外食)、日用品。</li>
+<li>定期購読の予約販売や通信販売の一部は、経過措置で一定期間8%のままの場合があります。</li></ul>
+<h2>計算の前提と式</h2>
+<ul><li>税抜の価格は変わらないと仮定します(実際の値付けは店ごとに違います)。</li><li>入力額はすべて、いま8%の飲食料品の税込額とします。外食・酒類は含めないでください。</li><li>2年間は2027年4月〜2029年3月の24か月分で、物価の変動は考えません。</li></ul>
+<p>計算式: 1%後の税込額 = 現在の税込額 ÷ 1.08 × 1.01。差額 = 現在の税込額 − 1%後の税込額(約6.48%)。</p>
+<aside class="ad-slot" aria-label="広告" data-slot="mid"><!-- AdSense承認後、ここに広告ユニットのコードを貼る。ボタン・入力欄・結果から離して置くこと --></aside>
+<h2>出典(一次資料)</h2>
+<ul><li><a href="https://www.nta.go.jp/taxes/shiraberu/zeimokubetsu/shohi/keigenzeiritsu/pdf/0026008-127_pamphlet.pdf" rel="noopener" target="_blank">国税庁 軽減税率パンフレット(令和8年12月版)</a></li><li><a href="https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/pdf/sankou15.pdf" rel="noopener" target="_blank">内閣官房・財務省 法律案の概要(令和8年10月)</a></li><li><a href="https://www.cas.go.jp/jp/seisaku/shouhizei_zeigakukoujo/index.html" rel="noopener" target="_blank">内閣官房 租税・社会保険料負担の軽減(特設ページ)</a></li><li><a href="https://www.shugiin.go.jp/internet/itdb_gian.nsf/HTML/gian/keika/1DE342E.htm" rel="noopener" target="_blank">衆議院 議案審議経過(第222回国会 閣法1号)</a></li></ul>
+<p class="meta">最終更新日: 2026-12-22(出典の確認日も同日)。制度が変わったら更新します。</p>
+<div class="note">結果は概算です。実際の税額・価格・給付は個別の事情で変わります。税務の判断は税務署・税理士に確認してください。<a href="/seido-keisan/disclaimer/">免責事項</a></div>
+</main>
+<footer class="site"><div class="wrap">
+<a href="/seido-keisan/about/">運営者情報</a><a href="/seido-keisan/privacy/">プライバシーポリシー</a><a href="/seido-keisan/disclaimer/">免責事項</a>
+<p>計算結果は概算です。税務・投資の助言ではありません。最終更新: 2026-12-22</p>
+</div></footer>
+<script src="/seido-keisan/assets/calc.js"></script><script src="/seido-keisan/assets/ui.js"></script>
+</body></html>

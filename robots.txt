@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iwashi-tech-tech.github.io/seido-keisan/sitemap.xml

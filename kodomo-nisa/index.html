@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>こどもNISA積立シミュレーション|月いくらで18歳にいくら?｜制度改正かんたん計算</title>
+<meta name="description" content="2027年開始予定の、0〜17歳向けつみたて投資枠(年60万円・総額600万円)で、毎月の積立が18歳以降いくらになるかを仮定の年率で概算。">
+<link rel="canonical" href="https://iwashi-tech-tech.github.io/seido-keisan/kodomo-nisa">
+<meta property="og:type" content="website"><meta property="og:title" content="こどもNISA積立シミュレーション|月いくらで18歳にいくら?">
+<meta property="og:description" content="2027年開始予定の、0〜17歳向けつみたて投資枠(年60万円・総額600万円)で、毎月の積立が18歳以降いくらになるかを仮定の年率で概算。"><meta property="og:url" content="https://iwashi-tech-tech.github.io/seido-keisan/kodomo-nisa">
+<meta property="og:site_name" content="制度改正かんたん計算"><meta property="og:image" content="https://iwashi-tech-tech.github.io/seido-keisan/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/seido-keisan/assets/style.css">
+</head><body data-tool="kodomo-nisa">
+<header class="site"><div class="wrap"><a class="name" href="/seido-keisan/">制度改正かんたん計算</a><nav class="tools" aria-label="ツール"><a href="/seido-keisan/food-tax/">食費の消費税1%特例の計算</a><a href="/seido-keisan/kiso-koujo/">基礎控除引上げと178万円の壁の計算</a><a href="/seido-keisan/kodomo-nisa/">こどもNISA積立シミュレーション</a></nav></div></header>
+<main class="wrap">
+<h1>こどもNISAの積立シミュレーション</h1>
+<p><span class="status">成立済み(2026年3月31日)</span>2027年から、0〜17歳もNISAのつみたて投資枠が使えます。年間60万円、非課税で持てる上限は600万円、積立のみです。開始月は国の資料に書かれていません。</p>
+<form class="calc" id="calc" novalidate>
+<label for="age">積立を始めるときの子の年齢</label><select id="age"><option value="0">0歳</option><option value="1">1歳</option><option value="2">2歳</option><option value="3">3歳</option><option value="4">4歳</option><option value="5">5歳</option><option value="6">6歳</option><option value="7">7歳</option><option value="8">8歳</option><option value="9">9歳</option><option value="10">10歳</option><option value="11">11歳</option><option value="12">12歳</option><option value="13">13歳</option><option value="14">14歳</option><option value="15">15歳</option><option value="16">16歳</option><option value="17">17歳</option></select>
+<label for="monthly">毎月の積立額 <small>上限は月5万円(年60万円)</small></label>
+<input type="text" id="monthly" inputmode="numeric" autocomplete="off" placeholder="例 20000"><span class="unit">円</span>
+<label for="rate">仮定する年率(%) <small>将来の利回りの予想ではありません</small></label>
+<input type="text" id="rate" inputmode="decimal" autocomplete="off" value="3"><span class="unit">%</span>
+<label for="end">何歳の時点の額を見るか</label><select id="end"><option value="18" selected>18歳</option><option value="19">19歳</option><option value="20">20歳</option><option value="21">21歳</option><option value="22">22歳</option><option value="23">23歳</option><option value="24">24歳</option><option value="25">25歳</option><option value="26">26歳</option><option value="27">27歳</option><option value="28">28歳</option><option value="29">29歳</option><option value="30">30歳</option></select>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">計算する</button>
+</form>
+<div class="result" id="result" hidden aria-live="polite">
+<p>積立期間: <span id="r-years"></span></p>
+<p>積み立てた元本 <span class="big" id="r-prin"></span></p>
+<p>評価額(仮定の年率) <span class="big" id="r-val"></span></p>
+<p>運用益 <span id="r-gain"></span> / 参考: 課税口座なら約20.315%にあたる税 <span id="r-tax"></span></p>
+<p class="meta" id="r-cap"></p>
+</div>
+<h2>制度の要点(確認できた範囲)</h2>
+<ul><li>対象: 0〜17歳。年間投資枠60万円、非課税保有限度額600万円。</li>
+<li>投資方法: 契約に基づく定期・継続的な積立。商品はつみたて投資枠と同じ一定の投資信託。</li>
+<li>引き出し: 12歳以降、子の同意があり、子のための資金である場合に限り、親権者等が払い出せます。</li>
+<li>18歳以降: 成人のつみたて投資枠(年120万円・総額1,800万円)に自動で移ります。</li></ul>
+<h2>計算の前提と式</h2>
+<ul><li>毎月末に積み立て、年率は一定(月利は年率から換算)と仮定します。実際の運用は上下し、元本割れもあります。</li><li>積立は開始年齢から17歳の年度末までの月数(18−開始年齢)×12か月とします。実際の開始月が未確定のため目安です。</li><li>元本が600万円に達したら積立を止めます。18歳以降は追加せず、運用だけが続くとします。</li><li>手数料・信託報酬は考えません。課税の参考額は、運用益に20.315%をかけた額です。</li></ul>
+<p>計算式: 毎月 残高 = 残高 ×(1+月利)+積立額。月利 =(1+年率)^(1/12)−1。</p>
+<aside class="ad-slot" aria-label="広告" data-slot="mid"><!-- AdSense承認後、ここに広告ユニットのコードを貼る。ボタン・入力欄・結果から離して置くこと --></aside>
+<h2>出典(一次資料)</h2>
+<ul><li><a href="https://www.mof.go.jp/tax_policy/summary/income/nisa_2.pdf" rel="noopener" target="_blank">財務省 NISAのつみたて投資枠の拡充(令和8年度改正)</a></li><li><a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/explanation/PDF/p0003-0010.pdf" rel="noopener" target="_blank">財務省 令和8年度税制改正の解説(所得税)</a></li></ul>
+<p class="meta">最終更新日: 2026-12-22(出典の確認日も同日)。制度が変わったら更新します。</p>
+<div class="note">結果は概算です。実際の税額・価格・給付は個別の事情で変わります。税務の判断は税務署・税理士に確認してください。<a href="/seido-keisan/disclaimer/">免責事項</a></div>
+</main>
+<footer class="site"><div class="wrap">
+<a href="/seido-keisan/about/">運営者情報</a><a href="/seido-keisan/privacy/">プライバシーポリシー</a><a href="/seido-keisan/disclaimer/">免責事項</a>
+<p>計算結果は概算です。税務・投資の助言ではありません。最終更新: 2026-12-22</p>
+</div></footer>
+<script src="/seido-keisan/assets/calc.js"></script><script src="/seido-keisan/assets/ui.js"></script>
+</body></html>
