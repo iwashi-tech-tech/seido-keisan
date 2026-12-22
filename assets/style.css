@@ -44,3 +44,6 @@ footer.site a{margin-right:1rem;display:inline-block;padding:.3rem 0}
 .cards b{display:block;color:var(--acc)}
 .cards span{font-size:.92rem;color:var(--sub)}
 @media (min-width:36rem){.cards{grid-template-columns:1fr 1fr}}
+.pay th,.pay td{font-size:.85rem;padding:.4rem .3rem}
+.pay td:first-child{min-width:5.8em;white-space:normal}
+.pay tr:last-child td{font-weight:700}

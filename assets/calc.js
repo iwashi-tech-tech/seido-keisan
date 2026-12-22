@@ -99,7 +99,47 @@
     };
   }
 
+  // (e) 初任給の手取り。2027年4月入社・40歳未満・扶養なし・給与だけの人
+  // 標準報酬月額(健康保険・厚生年金に共通の範囲。境目は隣の等級との中間)
+  var GRADES = [88, 98, 104, 110, 118, 126, 134, 142, 150, 160, 170, 180, 190, 200, 220, 240, 260, 280, 300, 320, 340, 360, 380, 410, 440, 470, 500, 530, 560, 590, 620, 650];
+  function stdPay(m) {
+    for (var i = 0; i < GRADES.length - 1; i++) if (m < (GRADES[i] + GRADES[i + 1]) * 500) return GRADES[i] * 1000;
+    return 650000;
+  }
+  function half(x) { return Math.ceil(Math.round(x * 1000) / 1000 - 0.5); }   // 50銭以下は切り捨て
+  // base = 標準報酬月額(賞与は標準賞与額)、gross = 額面、healthPct = 健康保険料率(労使合計の%)
+  function social(base, gross, healthPct) {
+    var h = half(base * healthPct / 200), c = half(base * 0.23 / 200), p = half(base * 0.0915), e = half(gross * 0.005);
+    return { health: h + c, pension: p, employ: e, total: h + c + p + e };
+  }
+  // 令和10年分以後(いまの法律): 給与所得控除は最低69万円、基礎控除は62万円(合計所得132万円以下は99万円)
+  function salaryIncomeR10(x) {
+    if (x > 3600000) return x - dedHigh(x);
+    return Math.max(0, x - Math.max(690000, Math.ceil(x * 3 / 10) + 80000));
+  }
+  function basicR10(s) { return s <= 1320000 ? 990000 : 620000; }
+  // 住民税(年額)。inc = 合計所得。非課税の目安45万円は東京23区などの単身者
+  function residentTax(inc, soc) {
+    if (inc <= 450000) return 0;
+    var t = Math.max(0, Math.floor((inc - 430000 - soc) / 1000) * 1000);
+    var adj = t <= 2000000 ? Math.min(50000, t) : 50000;      // 調整控除(200万円超は下限の2,500円)
+    var city = Math.floor(Math.round(t * 0.06 - adj * 0.03) / 100) * 100;
+    var pref = Math.floor(Math.round(t * 0.04 - adj * 0.02) / 100) * 100;
+    return Math.max(0, city) + Math.max(0, pref) + 5000;      // 均等割4,000円+森林環境税1,000円
+  }
+  function shoninkyu(m, healthPct, bonus1, bonus2) {
+    var s = social(stdPay(m), m, healthPct), y = m * 12;
+    function bs(b) { return b > 0 ? social(Math.floor(b / 1000) * 1000, b, healthPct).total : 0; }
+    var it1 = Math.round(incomeTax(Math.max(0, salaryIncomeR8(y) - basicR8(salaryIncomeR8(y)) - s.total * 12)) / 12);
+    var it2 = Math.round(incomeTax(Math.max(0, salaryIncomeR10(y) - basicR10(salaryIncomeR10(y)) - s.total * 12)) / 12);
+    var r2 = residentTax(salaryIncomeR8(m * 9 + bonus1), s.total * 9 + bs(bonus1));    // 1年目の4〜12月分
+    var r3 = residentTax(salaryIncomeR10(y + bonus2), s.total * 12 + bs(bonus2));      // 2年目の1〜12月分
+    function row(it, r) { var q = Math.round(r / 12); return { incomeTax: it, resident: q, residentYear: r, net: m - s.total - it - q }; }
+    return { std: stdPay(m), social: s, y1: row(it1, 0), y2: row(it2, r2), y3: row(it2, r3) };
+  }
+
   root.SeidoCalc = { foodTax: foodTax, kiso: kiso, kodomoNisa: kodomoNisa, incomeTax: incomeTax,
-    salaryIncomeR7: salaryIncomeR7, salaryIncomeR8: salaryIncomeR8, basicR7: basicR7, basicR8: basicR8 };
+    salaryIncomeR7: salaryIncomeR7, salaryIncomeR8: salaryIncomeR8, basicR7: basicR7, basicR8: basicR8,
+    shoninkyu: shoninkyu, stdPay: stdPay, residentTax: residentTax, salaryIncomeR10: salaryIncomeR10, basicR10: basicR10 };
   if (typeof module !== 'undefined') module.exports = root.SeidoCalc;
 })(typeof window !== 'undefined' ? window : this);

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>初任給の手取り計算|1年目と2年目6月からの違い(2027年入社)｜制度改正かんたん計算</title>
+<meta name="description" content="初任給の額面から、1年目の手取りと、住民税が始まる2年目6月から・3年目6月からの手取りの目安を計算。2027年4月入社の新卒向け。登録不要。">
+<link rel="canonical" href="https://iwashi-tech-tech.github.io/seido-keisan/shoninkyu">
+<meta property="og:type" content="website"><meta property="og:title" content="初任給の手取り計算|1年目と2年目6月からの違い(2027年入社)">
+<meta property="og:description" content="初任給の額面から、1年目の手取りと、住民税が始まる2年目6月から・3年目6月からの手取りの目安を計算。2027年4月入社の新卒向け。登録不要。"><meta property="og:url" content="https://iwashi-tech-tech.github.io/seido-keisan/shoninkyu">
+<meta property="og:site_name" content="制度改正かんたん計算"><meta property="og:image" content="https://iwashi-tech-tech.github.io/seido-keisan/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/seido-keisan/assets/style.css">
+</head><body data-tool="shoninkyu">
+<header class="site"><div class="wrap"><a class="name" href="/seido-keisan/">制度改正かんたん計算</a><nav class="tools" aria-label="ツール"><a href="/seido-keisan/food-tax/">食費の消費税1%特例の計算</a><a href="/seido-keisan/kiso-koujo/">基礎控除引上げと178万円の壁の計算</a><a href="/seido-keisan/kodomo-nisa/">こどもNISA積立シミュレーション</a><a href="/seido-keisan/shoninkyu/">初任給の手取り計算</a></nav></div></header>
+<main class="wrap">
+<h1>初任給の手取りはいくら? 2年目に減る額も計算</h1>
+<p>2027年4月に入社する人向けです。1年目の給料からは、ふつう住民税が引かれません。前の年の収入にかかる税金なので、2年目の6月から引かれ始め、給料が同じなら手取りは減ります。</p>
+<form class="calc" id="calc" novalidate>
+<label for="pay">毎月の給料(額面) <small>基本給+毎月決まった手当。求人票の初任給</small></label>
+<input type="text" id="pay" inputmode="numeric" autocomplete="off" placeholder="例 250000"><span class="unit">円</span>
+<label for="pref">会社の健康保険の都道府県 <small>協会けんぽの場合。ふつうは会社のある場所</small></label>
+<select id="pref"><option value="10.28">北海道</option><option value="9.85">青森県</option><option value="9.51">岩手県</option><option value="10.10">宮城県</option><option value="10.01">秋田県</option><option value="9.75">山形県</option><option value="9.50">福島県</option><option value="9.52">茨城県</option><option value="9.82">栃木県</option><option value="9.68">群馬県</option><option value="9.67">埼玉県</option><option value="9.73">千葉県</option><option value="9.85" selected>東京都</option><option value="9.92">神奈川県</option><option value="9.21">新潟県</option><option value="9.59">富山県</option><option value="9.70">石川県</option><option value="9.71">福井県</option><option value="9.55">山梨県</option><option value="9.63">長野県</option><option value="9.80">岐阜県</option><option value="9.61">静岡県</option><option value="9.93">愛知県</option><option value="9.77">三重県</option><option value="9.88">滋賀県</option><option value="9.89">京都府</option><option value="10.13">大阪府</option><option value="10.12">兵庫県</option><option value="9.91">奈良県</option><option value="10.06">和歌山県</option><option value="9.86">鳥取県</option><option value="9.94">島根県</option><option value="10.05">岡山県</option><option value="9.78">広島県</option><option value="10.15">山口県</option><option value="10.24">徳島県</option><option value="10.02">香川県</option><option value="9.98">愛媛県</option><option value="10.05">高知県</option><option value="10.11">福岡県</option><option value="10.55">佐賀県</option><option value="10.06">長崎県</option><option value="10.08">熊本県</option><option value="10.08">大分県</option><option value="9.77">宮崎県</option><option value="10.13">鹿児島県</option><option value="9.44">沖縄県</option></select>
+<label for="bonus1">1年目の12月までのボーナス <small>任意。空欄は0円</small></label>
+<input type="text" id="bonus1" inputmode="numeric" autocomplete="off" placeholder="空欄でも計算できます"><span class="unit">円</span>
+<label for="bonus2">2年目の1〜12月のボーナス合計 <small>任意。3年目の住民税に使います</small></label>
+<input type="text" id="bonus2" inputmode="numeric" autocomplete="off" placeholder="空欄でも計算できます"><span class="unit">円</span>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">計算する</button>
+</form>
+<div class="result" id="result" hidden aria-live="polite">
+<p>1か月の手取りの目安</p>
+<p class="big">1年目 <span id="r-net"></span></p>
+<p class="big">2年目の6月から <span id="r-net2"></span></p>
+<p id="r-diff"></p>
+<div class="tbl-scroll"><table class="pay"><thead><tr><th>(円)</th><th>1年目</th><th>2年目<br>6月から</th><th>3年目<br>6月から</th></tr></thead><tbody id="tbody"></tbody></table></div>
+<p class="meta">給料がずっと同じ場合の目安です。昇給や残業代があると変わります。</p>
+</div>
+<h2>手取りが変わる時期</h2>
+<ul><li>最初の給料: 社会保険料を翌月の給料から引く会社では、1回目の手取りが多めになります。</li>
+<li>2年目の6月: 1年目の4〜12月の収入に対する住民税が始まります。</li>
+<li>3年目の6月: 1年分の収入に対する住民税になり、もう一段上がります。</li>
+<li>所得税: いまの法律では、基礎控除の上乗せの多くが2027年分で終わります。2年目以降はその前提で計算しています。今後の改正で変わることがあります。</li></ul>
+<h2>内定先に確認するとよいこと</h2>
+<ul><li>初任給に固定残業代が含まれるか。含まれるなら、何時間分か。</li>
+<li>家賃補助や手当は、毎月決まって出るか。</li>
+<li>社会保険料は、当月と翌月のどちらの給料から引かれるか。</li>
+<li>寮費・組合費・財形など、ほかに引かれるものがあるか。</li></ul>
+<h2>計算の前提と式</h2>
+<ul><li>2027年4月入社、40歳未満、扶養家族なし、収入は会社の給料だけの人を想定します。学生時代のアルバイト収入は含めません(2027年1〜3月の収入がある人は、2年目の住民税が増えることがあります)。前の年の収入が多かった人は、1年目から住民税がかかることがあります。</li><li>保険料率は、確認できる最新の令和8年度(2026年度)のものです。2027年度の率は変わる可能性があります。健康保険組合や共済組合の会社では、健康保険料が変わります。</li><li>雇用保険は「一般の事業」の0.5%です。建設業などでは率が違います。</li><li>住民税は、税率10%、均等割と森林環境税の合計5,000円、非課税の目安(合計所得45万円以下)は東京23区の単身者の基準です。自治体で違うことがあります。</li><li>毎月の所得税は、1年分の見込み額を12で割った目安です。実際は税額表で引かれ、年末調整で精算されます。ボーナスからも税金と保険料が引かれます。</li><li>入力できる給料は、月15万〜60万円です。</li></ul>
+<p>計算式: 手取り = 額面 − 健康保険・子ども・子育て支援金(標準報酬月額 × (料率+0.23%) ÷ 2) − 厚生年金(標準報酬月額 × 9.15%) − 雇用保険(額面 × 0.5%) − 所得税 − 住民税。住民税の課税所得 = 給与所得 − 基礎控除43万円 − 社会保険料(1,000円未満切り捨て)。税額は100円未満を切り捨て、調整控除を引いています。</p>
+<aside class="ad-slot" aria-label="広告" data-slot="mid"><!-- AdSense承認後、ここに広告ユニットのコードを貼る。ボタン・入力欄・結果から離して置くこと --></aside>
+<h2>出典(一次資料)</h2>
+<ul><li><a href="https://www.kyoukaikenpo.or.jp/about/business/insurance_rate/rate_prefectures/r08/index.html" rel="noopener" target="_blank">協会けんぽ 令和8年度の都道府県ごとの保険料率</a></li><li><a href="https://www.nenkin.go.jp/service/kounen/hokenryo/ryogaku/ryogakuhyo/index.html" rel="noopener" target="_blank">日本年金機構 厚生年金保険料額表</a></li><li><a href="https://www.mhlw.go.jp/content/001692566.pdf" rel="noopener" target="_blank">厚生労働省 令和8年度の雇用保険料率</a></li><li><a href="https://www.tax.metro.tokyo.lg.jp/kazei/life/kojin_ju" rel="noopener" target="_blank">東京都主税局 個人住民税</a></li><li><a href="https://www.cao.go.jp/zei-cho/content/8life4kai2.pdf" rel="noopener" target="_blank">総務省 個人住民税について(令和8年10月)</a></li><li><a href="https://www.mof.go.jp/tax_policy/tax_reform/outline/fy2026/08taikou_01.htm" rel="noopener" target="_blank">財務省 令和8年度税制改正の大綱(1/9)</a></li><li><a href="https://www.nta.go.jp/publication/pamph/gensen/2026kaisei.pdf" rel="noopener" target="_blank">国税庁 令和8年4月 源泉所得税の改正のあらまし</a></li></ul>
+<p class="meta">最終更新日: 2026-12-22(出典の確認日も同日)。制度が変わったら更新します。</p>
+<div class="note">結果は概算です。実際の税額・価格・給付は個別の事情で変わります。税務の判断は税務署・税理士に確認してください。<a href="/seido-keisan/disclaimer/">免責事項</a></div>
+</main>
+<footer class="site"><div class="wrap">
+<a href="/seido-keisan/about/">運営者情報</a><a href="/seido-keisan/privacy/">プライバシーポリシー</a><a href="/seido-keisan/disclaimer/">免責事項</a>
+<p>計算結果は概算です。税務・投資の助言ではありません。最終更新: 2026-12-22</p>
+</div></footer>
+<script src="/seido-keisan/assets/calc.js"></script><script src="/seido-keisan/assets/ui.js"></script>
+</body></html>
