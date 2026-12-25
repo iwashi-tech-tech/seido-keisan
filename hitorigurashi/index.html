@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>新社会人の一人暮らし費用計算|手取りから毎月の残りと初期費用｜制度改正かんたん計算</title>
+<meta name="description" content="手取りと家賃を入れると、一人暮らしの毎月の残りと、入居にかかる初期費用、貯めるのにかかる月数を概算。空欄は総務省の家計調査の平均で補います。">
+<link rel="canonical" href="https://iwashi-tech-tech.github.io/seido-keisan/hitorigurashi/">
+<meta property="og:type" content="website"><meta property="og:title" content="新社会人の一人暮らし費用計算|手取りから毎月の残りと初期費用">
+<meta property="og:description" content="手取りと家賃を入れると、一人暮らしの毎月の残りと、入居にかかる初期費用、貯めるのにかかる月数を概算。空欄は総務省の家計調査の平均で補います。"><meta property="og:url" content="https://iwashi-tech-tech.github.io/seido-keisan/hitorigurashi/">
+<meta property="og:site_name" content="制度改正かんたん計算"><meta property="og:image" content="https://iwashi-tech-tech.github.io/seido-keisan/assets/ogp.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/seido-keisan/assets/style.css">
+</head><body data-tool="hitorigurashi">
+<header class="site"><div class="wrap"><a class="name" href="/seido-keisan/">制度改正かんたん計算</a><nav class="tools" aria-label="ツール"><a href="/seido-keisan/food-tax/">食費の消費税1%特例の計算</a><a href="/seido-keisan/kiso-koujo/">基礎控除引上げと178万円の壁の計算</a><a href="/seido-keisan/kodomo-nisa/">こどもNISA積立シミュレーション</a><a href="/seido-keisan/shoninkyu/">初任給の手取り計算</a><a href="/seido-keisan/hitorigurashi/">一人暮らしの費用計算</a></nav></div></header>
+<main class="wrap">
+<h1>新社会人の一人暮らし、毎月いくら残る?</h1>
+<p class="pr-notice">このページにはアフィリエイト広告(PR)が含まれます。計算の式と結果は、広告の有無で変わりません。</p>
+<p>手取りと家賃から、毎月の残りと、入居にかかる初期費用を計算します。手取りがわからない人は、先に<a href="/seido-keisan/shoninkyu/">初任給の手取り計算</a>で確かめてください。</p>
+<form class="calc" id="calc" novalidate>
+<h2>毎月のお金</h2>
+<label for="net">毎月の手取り <small>給料から税金と保険料を引いた額</small></label>
+<input type="text" id="net" inputmode="numeric" autocomplete="off" placeholder="例 200000"><span class="unit">円</span>
+<label for="rent">家賃 <small>管理費・共益費を含む</small></label>
+<input type="text" id="rent" inputmode="numeric" autocomplete="off" placeholder="例 60000"><span class="unit">円</span>
+<label for="food">食費 <small>空欄は平均の49,321円</small></label>
+<input type="text" id="food" inputmode="numeric" autocomplete="off" placeholder="例 40000"><span class="unit">円</span>
+<label for="util">水道・光熱費 <small>空欄は平均の13,333円</small></label>
+<input type="text" id="util" inputmode="numeric" autocomplete="off" placeholder="例 10000"><span class="unit">円</span>
+<label for="phone">スマホ代 <small>空欄は0円</small></label>
+<input type="text" id="phone" inputmode="numeric" autocomplete="off" placeholder="例 7000"><span class="unit">円</span>
+<label for="line">自宅のインターネット代 <small>空欄は0円</small></label>
+<input type="text" id="line" inputmode="numeric" autocomplete="off" placeholder="例 5000"><span class="unit">円</span>
+<label for="other">そのほか毎月使うお金 <small>日用品・服・交際費・貯金など。空欄は0円</small></label>
+<input type="text" id="other" inputmode="numeric" autocomplete="off" placeholder="例 40000"><span class="unit">円</span>
+<h2>入居のときのお金</h2>
+<label for="dep">敷金 <small>家賃の何か月分か。空欄は0</small></label>
+<input type="text" id="dep" inputmode="decimal" autocomplete="off" placeholder="例 1"><span class="unit">か月分</span>
+<label for="key">礼金 <small>家賃の何か月分か。空欄は0</small></label>
+<input type="text" id="key" inputmode="decimal" autocomplete="off" placeholder="例 1"><span class="unit">か月分</span>
+<label for="broker">仲介手数料 <small>家賃1か月分に対する割合(税込)</small></label><select id="broker"><option value="1.1" selected>1.1か月分</option><option value="0.55">0.55か月分</option><option value="0">なし</option></select>
+<label for="move">引っ越し代 <small>空欄は0円</small></label>
+<input type="text" id="move" inputmode="numeric" autocomplete="off" placeholder="例 50000"><span class="unit">円</span>
+<label for="goods">家具・家電など <small>保険料や保証料もここに足す。空欄は0円</small></label>
+<input type="text" id="goods" inputmode="numeric" autocomplete="off" placeholder="例 150000"><span class="unit">円</span>
+<p class="err" id="err" role="alert"></p>
+<button class="go" type="submit">計算する</button>
+</form>
+<div class="result" id="result" hidden aria-live="polite">
+<p>毎月の残り <span class="big" id="r-left"></span></p>
+<p>手取りに占める家賃の割合: <span id="r-share"></span></p>
+<p>入居のときにかかるお金 <span class="big" id="r-init"></span></p>
+<p class="meta" id="r-save"></p>
+<table><thead><tr><th>毎月の内訳</th><th>金額</th></tr></thead><tbody id="tbody"></tbody></table>
+<table><thead><tr><th>入居のときの内訳</th><th>金額</th></tr></thead><tbody id="tbody2"></tbody></table>
+</div>
+<h2>毎月の残りを増やすなら、固定費から</h2>
+<p>スマホ代や家賃は、一度下げると毎月続けて効きます。月1,000円下がれば、1年で12,000円です。</p>
+<h3>スマホ代を見直すとき</h3>
+<ul><li>先に、いまの契約の「1か月に使ったデータ量」を確かめます。使わない容量にお金を払っていないかがわかります。</li>
+<li>月額だけでなく、割引が終わった後の額、通話料、事務手数料を足して比べます。</li>
+<li>いまのスマホがそのまま使えるか、乗り換え先の会社の対応機種のページで確かめます。</li>
+<li>家族の契約から抜けると、家族側の割引が減ることがあります。先に家族に確かめます。</li></ul>
+<aside class="pr-slot" aria-label="広告" data-pr="sim"></aside>
+<h3>自宅のインターネットを選ぶとき</h3>
+<ul><li>部屋に無料のインターネットが付いているか、不動産会社に確かめます。付いていれば、契約しなくて済むことがあります。</li>
+<li>工事が必要か、工事に大家さんの許可がいるかを、部屋を契約する前に聞きます。</li>
+<li>キャッシュバックは、受け取る時期と手続きの条件まで読みます。途中でやめるときの費用も確かめます。</li></ul>
+<aside class="pr-slot" aria-label="広告" data-pr="internet"></aside>
+<h2>初期費用を減らすなら、見積もりの内訳から</h2>
+<h3>仲介手数料</h3>
+<p>国の告示では、住むための部屋の仲介手数料は、借りる人と貸す人の合計で家賃の1.1か月分までです。借りる人が払うのは、依頼するときに承諾した場合を除いて0.55か月分までです(空き家などの特例を除く)。いくらになるかは、申し込む前に確かめます。</p>
+<h3>引っ越し代</h3>
+<ul><li>荷物の量と日時をそろえて、2社以上から見積もりを取ると比べられます。</li>
+<li>日にちや時間をずらせるなら、ずらした場合の額も聞きます。</li>
+<li>まとめて見積もりを頼むサービスでは、複数の会社から電話が来ることがあります。連絡方法を選べるか確かめます。</li></ul>
+<aside class="pr-slot" aria-label="広告" data-pr="moving"></aside>
+<h2>計算の前提と式</h2>
+<ul><li>食費と水道・光熱費を空欄にすると、総務省の家計調査(2025年平均、単身世帯)の額を使います。全年齢の平均なので、若い人の実際の額とは違うことがあります。</li>
+<li>初期費用には、最初の1か月分の家賃を含みます。日割りの家賃、保証料、火災保険料、鍵の交換代などは、「家具・家電など」に足してください。</li>
+<li>貯める月数は、毎月の残りをすべて貯めた場合です。</li></ul>
+<p>計算式: 毎月の残り = 手取り − 家賃 − 食費 − 水道・光熱費 − スマホ代 − インターネット代 − そのほか。初期費用 = 家賃 ×(1+敷金+礼金+仲介手数料の月数)+ 引っ越し代 + 家具・家電など。</p>
+<h2>出典(一次資料)</h2>
+<ul><li><a href="https://www.stat.go.jp/data/kakei/sokuhou/tsuki/pdf/fies_gaikyo2025.pdf" rel="noopener" target="_blank">総務省統計局 家計調査 2025年平均の概要</a></li><li><a href="https://www.pref.osaka.lg.jp/o130200/kenshin/kokuji/index.html" rel="noopener" target="_blank">建設省告示第1552号(令和6年6月21日改正。大阪府のページに掲載)</a></li></ul>
+<p class="meta">最終更新日: 2026-12-25(出典の確認日も同日)。</p>
+<div class="note">結果は概算です。実際の費用は、物件・地域・契約で変わります。<a href="/seido-keisan/disclaimer/">免責事項</a></div>
+</main>
+<footer class="site"><div class="wrap">
+<a href="/seido-keisan/about/">運営者情報</a><a href="/seido-keisan/privacy/">プライバシーポリシー</a><a href="/seido-keisan/disclaimer/">免責事項</a>
+<p>計算結果は概算です。税務・投資の助言ではありません。最終更新: 2026-12-25</p>
+</div></footer>
+<script src="/seido-keisan/assets/calc.js"></script><script src="/seido-keisan/assets/ui.js"></script>
+</body></html>

@@ -138,7 +138,16 @@
     return { std: stdPay(m), social: s, y1: row(it1, 0), y2: row(it2, r2), y3: row(it2, r3) };
   }
 
-  root.SeidoCalc = { foodTax: foodTax, kiso: kiso, kodomoNisa: kodomoNisa, incomeTax: incomeTax,
+  // (f) 一人暮らし。v = 円の額と、敷金・礼金・仲介手数料の月数
+  function hitorigurashi(v) {
+    var out = v.rent + v.food + v.util + v.phone + v.line + v.other;
+    var left = v.net - out;
+    var fee = { rent: v.rent, dep: Math.round(v.rent * v.dep), key: Math.round(v.rent * v.key), broker: Math.round(v.rent * v.broker), move: v.move, goods: v.goods };
+    var init = fee.rent + fee.dep + fee.key + fee.broker + fee.move + fee.goods;
+    return { out: out, left: left, share: v.rent / v.net * 100, fee: fee, init: init, months: left > 0 ? Math.ceil(init / left) : null };
+  }
+
+  root.SeidoCalc = { hitorigurashi: hitorigurashi, foodTax: foodTax, kiso: kiso, kodomoNisa: kodomoNisa, incomeTax: incomeTax,
     salaryIncomeR7: salaryIncomeR7, salaryIncomeR8: salaryIncomeR8, basicR7: basicR7, basicR8: basicR8,
     shoninkyu: shoninkyu, stdPay: stdPay, residentTax: residentTax, salaryIncomeR10: salaryIncomeR10, basicR10: basicR10 };
   if (typeof module !== 'undefined') module.exports = root.SeidoCalc;

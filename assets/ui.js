@@ -78,4 +78,24 @@
     $('r-years').textContent = (18 - age) + '年(' + r.payMonths + 'か月)';
     $('result').hidden = false;
   });
+
+  if (tool === 'hitorigurashi') wire(function () {
+    function opt(id, blank) { return $(id).value.trim() === '' ? blank : num($(id).value); }
+    var v = { net: num($('net').value), rent: num($('rent').value), food: opt('food', 49321), util: opt('util', 13333), phone: opt('phone', 0), line: opt('line', 0), other: opt('other', 0),
+      dep: opt('dep', 0), key: opt('key', 0), broker: Number($('broker').value), move: opt('move', 0), goods: opt('goods', 0) };
+    if (isNaN(v.net) || v.net < 50000 || v.net > 2000000) return setErr('毎月の手取りを5万〜200万円で入力してください(例 200000)。');
+    if (isNaN(v.rent) || v.rent > 1000000) return setErr('家賃を100万円までで入力してください(実家などで0円なら0)。');
+    if ([v.food, v.util, v.phone, v.line, v.other, v.move, v.goods].some(function (q) { return isNaN(q) || q > 10000000; })) return setErr('金額は数字で入力してください(空欄でもかまいません)。');
+    if (isNaN(v.dep) || isNaN(v.key) || v.dep > 12 || v.key > 12) return setErr('敷金と礼金は、家賃の何か月分かを0〜12で入力してください。');
+    setErr('');
+    var r = C.hitorigurashi(v);
+    function fill(id, rows) { $(id).innerHTML = rows.map(function (q) { return '<tr><td>' + q[0] + '</td><td>' + yen(q[1]) + '</td></tr>'; }).join(''); }
+    fill('tbody', [['手取り', v.net], ['家賃', v.rent], ['食費', v.food], ['水道・光熱費', v.util], ['スマホ代', v.phone], ['インターネット代', v.line], ['そのほか', v.other]]);
+    fill('tbody2', [['最初の家賃', r.fee.rent], ['敷金', r.fee.dep], ['礼金', r.fee.key], ['仲介手数料', r.fee.broker], ['引っ越し代', r.fee.move], ['家具・家電など', r.fee.goods]]);
+    $('r-left').textContent = r.left >= 0 ? yen(r.left) : yen(-r.left) + ' 足りません';
+    $('r-share').textContent = r.share.toFixed(1) + '%';
+    $('r-init').textContent = yen(r.init);
+    $('r-save').textContent = r.months === null ? '毎月の残りがないため、貯める月数は計算できません。' : '毎月の残りをすべて貯めると、同じ額が貯まるまで ' + r.months + 'か月です。';
+    $('result').hidden = false;
+  });
 })();
